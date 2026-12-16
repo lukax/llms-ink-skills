@@ -5,19 +5,21 @@
     "url": "https://lucasespindola.com"
   },
   "metadata": {
-    "description": "llms.ink skills and MCP server for reading public links as llms.txt."
+    "description": "llms.ink skills and Code Mode MCP server for research and monitoring."
   },
   "plugins": [
     {
       "name": "llms-ink",
       "source": "./hermes",
-      "description": "Read public sites, docs, GitHub repos, PDFs and videos as llms.txt; build cited context packs, read your dependencies' docs, take video notes and fix llms.txt files.",
-      "version": "0.4.0",
+      "description": "Compare public sources with citations, take timestamped video notes and draft watches or alerts for review. Code Mode runs JavaScript with your llms.ink account.",
+      "version": "1.0.0",
       "category": "development",
       "tags": [
-        "llms.txt",
+        "research",
         "documentation",
-        "context",
+        "video",
+        "monitoring",
+        "llms.txt",
         "mcp"
       ]
     }

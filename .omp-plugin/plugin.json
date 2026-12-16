@@ -1,7 +1,7 @@
 {
   "name": "llms-ink",
-  "version": "0.4.0",
-  "description": "Read public sites, docs, GitHub repos, PDFs and videos as llms.txt with the ink_llms and ink_check tools; build cited context packs, read your dependencies' docs, take video notes and fix llms.txt files.",
+  "version": "1.0.0",
+  "description": "Read public sources with ink_llms and validate llms.txt with ink_check. Includes skills for building context packs and collecting dependency docs. No MCP server is installed.",
   "author": { "name": "Lucas Espindola", "url": "https://lucasespindola.com" },
   "homepage": "https://llms.ink/workflows/",
   "repository": "https://github.com/lukax/llms-ink-skills",

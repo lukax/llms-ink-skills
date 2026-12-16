@@ -1,11 +1,16 @@
 {
   "name": "llms-ink",
   "displayName": "llms.ink",
-  "version": "0.4.0",
-  "description": "Read public sites, docs, GitHub repos, PDFs and videos as llms.txt; build cited context packs, read your dependencies' docs, take video notes and fix llms.txt files.",
+  "version": "1.0.0",
+  "description": "Compare public sources with citations, take timestamped video notes and draft watches or alerts for review. Code Mode runs JavaScript with your llms.ink account.",
   "author": { "name": "Lucas Espindola", "url": "https://lucasespindola.com" },
   "homepage": "https://llms.ink/workflows/",
   "repository": "https://github.com/lukax/llms-ink-skills",
   "license": "MIT",
-  "keywords": ["llms.txt", "documentation", "context", "markdown", "mcp", "dependencies", "video"]
+  "keywords": ["research", "citations", "documentation", "video", "monitoring", "alerts", "llms.txt", "mcp"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://llms.ink/docs/",
+  "supportUrl": "https://llms.ink/contact/",
+  "privacyPolicyUrl": "https://llms.ink/about/#privacy",
+  "termsOfServiceUrl": "https://llms.ink/terms/"
 }

@@ -1,7 +1,7 @@
 {
   "name": "dsh-llms-ink",
-  "version": "0.4.0",
-  "description": "llms.ink MCP tools for DeepSeek Harness: read public sites, docs, GitHub repos, PDFs and videos as llms.txt.",
+  "version": "1.0.0",
+  "description": "Compare public sources with citations, take timestamped video notes and draft watches or alerts for review. Code Mode runs JavaScript with your llms.ink account.",
   "author": "Lucas Espindola (https://lucasespindola.com)",
   "homepage": "https://llms.ink/workflows/",
   "repository": {
@@ -12,6 +12,12 @@
   "license": "MIT",
   "keywords": [
     "dsh",
+    "research",
+    "citations",
+    "documentation",
+    "video",
+    "monitoring",
+    "alerts",
     "llms.txt",
     "mcp"
   ],

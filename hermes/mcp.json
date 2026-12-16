@@ -3,7 +3,7 @@
   "mcpServers": {
     "llms-ink": {
       "type": "streamable-http",
-      "url": "https://llms.ink/mcp"
+      "url": "https://llms.ink/mcp/code"
     }
   }
 }

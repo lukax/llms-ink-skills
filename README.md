@@ -1,10 +1,14 @@
-# llms.ink skills · 0.4.0
+# llms.ink skills · 1.0.0
 
-Read public sites, docs, GitHub repos, PDFs and videos as llms.txt from your agent. Seven skills, an `/ink` command for Claude Code, and the remote MCP server `https://llms.ink/mcp`.
+Read public sources, compare evidence and prepare alerts. This general distribution includes nine skills and an `/ink` command for compatible clients. The [Claude-only distribution](https://github.com/lukax/llms-ink-plugin) has four MCP skills and the command, without local scripts or hooks.
+
+**Upgrading:** Update `llms-ink` in place. Remove stale server overrides, reconnect to `https://llms.ink/mcp/code` and authorize your llms.ink account. Replace individual tool calls in saved prompts with `search` and `execute`. The direct `/mcp` and `/mcp/claude` endpoints are unchanged, but neither is bundled.
 
 ## Install
 
-Claude Code:
+Code Mode execution requires OAuth with `code:run` or an account bearer token configured in your MCP client. Execution is not anonymous. For skills-only installs, add `https://llms.ink/mcp/code` as a Streamable HTTP server named `llms-ink`.
+
+Claude Code (general package):
 
 ```
 /plugin marketplace add lukax/llms-ink-skills
@@ -18,7 +22,7 @@ codex plugin marketplace add lukax/llms-ink-skills
 codex plugin add llms-ink@llms-ink
 ```
 
-Any agent (skills.sh):
+Skills only (skills.sh):
 
 ```sh
 npx skills add lukax/llms-ink-skills
@@ -36,18 +40,18 @@ OpenClaw (ClawHub), one command per skill:
 clawhub install ink-read-source
 ```
 
-Hermes Agent: the seven skills (as `llms-ink:<skill>`) and the MCP server in one plugin.
+Hermes Agent: nine skills (as `llms-ink:<skill>`) and the MCP server in one plugin.
 
 ```sh
 hermes plugins install lukax/llms-ink-skills/hermes --enable
 ```
 
-The plugin connects to `https://llms.ink/mcp` without a key. To use yours, put `LLMS_INK_KEY=lk_…` in `~/.hermes/.env` and add the same server to `~/.hermes/config.yaml`, which replaces the plugin's entry:
+For bearer authentication, set `LLMS_INK_KEY` to an account API key in `~/.hermes/.env` and override the plugin entry in `~/.hermes/config.yaml`:
 
 ```yaml
 mcp_servers:
   llms-ink:
-    url: https://llms.ink/mcp
+    url: https://llms.ink/mcp/code
     headers:
       Authorization: Bearer ${LLMS_INK_KEY}
 ```
@@ -59,21 +63,19 @@ Without the plugin, install skills from the tap and add the server yourself (`he
 ```sh
 hermes skills tap add lukax/llms-ink-skills
 hermes skills install lukax/llms-ink-skills/ink-read-source
-hermes mcp add llms-ink --url https://llms.ink/mcp
+hermes mcp add llms-ink --url https://llms.ink/mcp/code
 ```
 
-For a local stdio server instead, use `command: uvx` with `args: [--from, llms-ink, llms-ink-mcp]` (the [Python package](https://pypi.org/project/llms-ink/); it reads `LLMS_INK_KEY` from `env:`).
-
-omp: the `ink_llms` and `ink_check` tools, the seven skills and `/llms-ink:ink`.
+omp: the local `ink_llms` and `ink_check` tools, nine skills and `/llms-ink:ink`.
 
 ```sh
 omp plugin marketplace add lukax/llms-ink-skills
 omp plugin install llms-ink@llms-ink
 ```
 
-The tools send `LLMS_INK_KEY` when it's set. The omp plugin leaves out the MCP server so the same tools don't appear twice; for video frames, clip links and drafts, add `https://llms.ink/mcp` with `/mcp add`.
+The local tools send `LLMS_INK_KEY` when set. For Code Mode skills and the command, use `/mcp add` to connect `https://llms.ink/mcp/code` separately.
 
-GitHub Copilot CLI: the seven skills and the MCP server, from the Agent Plugins package in `hermes/`.
+GitHub Copilot CLI: nine skills and the MCP server, from the Agent Plugins package in `hermes/`.
 
 ```sh
 copilot plugin marketplace add lukax/llms-ink-skills
@@ -86,7 +88,9 @@ DeepSeek Harness: the MCP server as a profile bundle (needs `pnpm` and `git`); i
 dsh plugin --profile web add "github:lukax/llms-ink-skills#path:/dsh"
 ```
 
-No install: add this line to your CLAUDE.md or AGENTS.md.
+For bearer authentication, set `LLMS_INK_KEY` to an account API key before starting `dsh`.
+
+For plain HTTP reads only, without Code Mode, add this line to your CLAUDE.md or AGENTS.md.
 
 ```
 To read a public web page, docs site, GitHub repo, PDF or video, fetch https://llms.ink/<url> for an index or https://llms.ink/full/<url> for the content.
@@ -97,6 +101,8 @@ To read a public web page, docs site, GitHub repo, PDF or video, fetch https://l
 | Skill | What it does |
 | --- | --- |
 | `ink-read-source` | Read a public link and answer with citations. |
+| `ink-research` | Compare papers, prices or incidents with cited evidence. |
+| `ink-monitor` | Preview alerts, propose watches and prepare saved workflows for Wake. |
 | `ink-build-context` | Gather up to five sources into a reusable context pack. |
 | `ink-refresh-docs` | Refresh a saved pack and see what changed. |
 | `ink-deps` | Collect the docs for your project's dependencies. |
@@ -104,17 +110,26 @@ To read a public web page, docs site, GitHub repo, PDF or video, fetch https://l
 | `ink-listen-live` | Follow a live stream and act when it mentions something. |
 | `ink-llms-txt-fix` | Check your site's llms.txt and write a fixed one. |
 
-In Claude Code, run `/llms-ink:ink <url>` for the index or `/llms-ink:ink <url> full` for the content. Skills use the MCP server when it's connected, the bundled Node 22+ helper otherwise, and plain `https://llms.ink/<url>` fetches when neither is available.
+## Code Mode
 
-## API key (optional)
+`ink-read-source`, `ink-video-notes`, `ink-research`, `ink-monitor` and `/llms-ink:ink <url> [full]` use Code Mode. The command reads an index by default. Try asking “Compare training costs in these two papers” or “Preview pricing mentions on Radar and draft a repeating alert for review.”
 
-Anonymous use has shared daily limits. For your own quota, set `LLMS_INK_KEY` to your `lk_…` key; the helper sends it as `Authorization: Bearer`. An invalid key fails with HTTP 401 and is never retried anonymously. For MCP, add the same header to your client's server config, for example:
+1. Call `search` with `{"query":"read.index"}`. It searches methods, not the web, and returns schemas, examples, permissions and costs.
+2. Call `execute` with a JavaScript function in the `code` field:
 
-```sh
-claude mcp add --transport http llms-ink https://llms.ink/mcp --header "Authorization: Bearer $LLMS_INK_KEY"
+```json
+{"code":"async () => { const r = await ink.read.index({url:'https://llmstxt.org'}); return {url:r.url, excerpt:r.text.slice(0,1200)}; }"}
 ```
 
-Request a key: https://lucasespindola.com/message?text=Hi+Lucas%2C+I%E2%80%99d+like+an+llms.ink+API+key+for+...
+The remote sandbox has no direct network or secret access. Through `ink` methods it can read public sources, sample live audio, query feeds, inspect account usage, watches and matches, and create review drafts. Separate account reads from public reads. Each run allows 10 operations including each batch URL or handle, four concurrent calls, 15 seconds and 16 KiB of JSON output. Runs count against daily limits; uncached reads use included links.
+
+`saveAs` runs code now and submits the source for human review. Show the user every review link. Only the user should approve a workflow, watch or alert in the browser. After approval, pass the workflow UUID as `workflow` instead of `code`. Wake can supply an `event` for that workflow; event runs can call only cached feed methods. Saving a workflow doesn't schedule it.
+
+llms.ink receives tool arguments including code, URLs and any event data. Workflow proposals store source for review. Results can include account data. Keep secrets and private material out of requests. See [privacy](https://llms.ink/about/#privacy).
+
+## Other workflows
+
+Context packs, refreshes, dependency docs, continuous live listening and llms.txt validation use local tools or the HTTP API, not Code Mode. The Node 22+ helper supports anonymous reads under shared limits or sends `LLMS_INK_KEY` as a bearer token when set. A rejected key stops the request. Starting a new live listening session requires a key.
 
 ## WebFetch hook (Claude Code, off by default)
 
@@ -151,6 +166,6 @@ Existing output files are never overwritten. Refresh bypasses the 24-hour cache 
 
 ## Without a marketplace
 
-Download the ZIP from https://llms.ink/workflows/ and extract it. Claude Code: `claude --plugin-dir /absolute/path/to/llms-ink`. Codex and other agents: copy the folders in `skills/` into `.agents/skills/` (project) or `~/.agents/skills/` (personal), keeping each skill's `scripts/ink.mjs`, then start a new session.
+Download the ZIP from https://llms.ink/workflows/ and extract it. Claude Code: `claude --plugin-dir /absolute/path/to/llms-ink`. Codex and other agents: copy the folders in `skills/` into `.agents/skills/` (project) or `~/.agents/skills/` (personal), keeping their scripts. Configure Code Mode separately for copied skills, then start a new session.
 
 API limits: https://llms.ink/about/#limits

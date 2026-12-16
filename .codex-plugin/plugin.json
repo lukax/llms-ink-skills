@@ -1,28 +1,32 @@
 {
   "name": "llms-ink",
-  "version": "0.4.0",
-  "description": "Read public sites, docs, GitHub repos, PDFs and videos as llms.txt; build cited context packs, read your dependencies' docs, take video notes and fix llms.txt files.",
+  "version": "1.0.0",
+  "description": "Compare public sources with citations, take timestamped video notes and draft watches or alerts for review. Code Mode runs JavaScript with your llms.ink account.",
   "author": { "name": "Lucas Espindola", "url": "https://lucasespindola.com" },
   "homepage": "https://llms.ink/workflows/",
   "repository": "https://github.com/lukax/llms-ink-skills",
   "license": "MIT",
-  "keywords": ["llms.txt", "documentation", "context", "markdown", "mcp"],
+  "keywords": ["research", "citations", "documentation", "video", "monitoring", "alerts", "llms.txt", "mcp"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "llms.ink",
-    "shortDescription": "Read any public link as text",
-    "longDescription": "Turn public websites, docs sections, GitHub repositories, PDFs and videos into llms.txt and llms-full.txt. Skills read a source with citations, build and refresh context packs, collect your dependencies' docs, write timestamped video notes, and check or write a site's llms.txt. Public sources only; anonymous use has shared daily limits, and an optional LLMS_INK_KEY gives you your own quota.",
+    "shortDescription": "Research and monitor sources",
+    "longDescription": "Compare public docs, repositories and papers with links to the evidence. Find timestamped quotes in video transcripts, check pricing changes or outages, and preview keyword matches before proposing an alert.\n\nCode Mode exposes search and execute. Search finds available methods. Execute runs JavaScript in a remote sandbox and requires an llms.ink account (OAuth scope code:run). It can use included links, read account usage, watches, alerts and matches, and run approved workflows. Starting monitoring or saving a workflow requires your separate review in the browser.",
     "developerName": "Lucas Espindola",
     "category": "Developer Tools",
-    "capabilities": ["Read"],
+    "capabilities": ["Read", "Write"],
     "websiteURL": "https://llms.ink/workflows/",
+    "supportURL": "https://llms.ink/contact/",
+    "privacyPolicyURL": "https://llms.ink/about/#privacy",
+    "termsOfServiceURL": "https://llms.ink/terms/",
     "defaultPrompt": [
-      "Use llms.ink to read this repo and explain how to set it up.",
-      "Collect the docs for my project's dependencies into a context pack.",
-      "Turn this video into chaptered notes with timestamps."
+      "Compare the training costs reported in these two papers and cite the evidence for each.",
+      "What changed in AI pricing this week? Preview matching alerts and give me a draft to review.",
+      "Find the speaker's key claims in this video and link each one to its timestamp."
     ],
     "composerIcon": "./assets/icon.png",
-    "logo": "./assets/logo.png"
+    "logo": "./assets/logo.png",
+    "screenshots": ["./assets/research.png", "./assets/monitor.png"]
   }
 }
